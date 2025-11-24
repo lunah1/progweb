@@ -1,0 +1,140 @@
+/* frontend/src/components/creation/QuestionForm.css */
+
+.question-form-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.question-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.question-form-header h3 {
+    color: var(--dark-blue-black);
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.delete-button:hover {
+    color: #c0392b;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-color-dark);
+}
+
+.form-group textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 1em;
+    resize: vertical;
+    box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total */
+}
+
+/* Opções de Resposta */
+.options-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-color-dark);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Duas colunas em telas maiores */
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-group {
+    display: flex;
+    align-items: center;
+    background-color: #f9f9f9;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.correct-radio {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.radio-label {
+    font-weight: 500;
+    margin-right: 10px;
+    white-space: nowrap; /* Impede que o label quebre a linha */
+}
+
+.option-input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    font-size: 0.95em;
+    outline: none;
+}
+
+.option-input:focus {
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 1px rgba(255, 152, 0, 0.2);
+}
+
+/* Botão de salvar a questão */
+.save-question-button {
+  background-color: #2ecc71; /* Verde para ação de salvamento */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  align-self: flex-end; /* Alinha o botão à direita */
+}
+
+.save-question-button:hover {
+  background-color: #27ae60;
+  transform: translateY(-1px);
+}
+
+.save-question-button i {
+    margin-right: 5px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .options-grid {
+    grid-template-columns: 1fr; /* Uma única coluna em telas pequenas */
+  }
+
+  .question-form-card {
+    padding: 15px;
+  }
+}

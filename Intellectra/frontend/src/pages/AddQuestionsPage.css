@@ -1,0 +1,67 @@
+/* frontend/src/pages/AddQuestionsPage.css */
+
+.add-questions-page-container {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: var(--light-gray-background);
+}
+
+.add-questions-page-container h2 {
+  color: var(--dark-blue-black);
+  font-size: 2em;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.quiz-summary {
+  text-align: center;
+  margin-bottom: 30px;
+  font-style: italic;
+  color: var(--text-color-light);
+}
+
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Espaço entre cada formulário/resumo de pergunta */
+}
+
+.saved-question-summary {
+  background-color: #e6f7ff; /* Cor clara para perguntas já salvas */
+  border-left: 5px solid #007bff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.saved-question-summary h4 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.page-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 40px;
+}
+
+.finalize-quiz-button {
+  background-color: var(--primary-orange);
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.finalize-quiz-button:hover {
+  background-color: #e68a00;
+  transform: translateY(-2px);
+}
+
+.finalize-quiz-button i {
+    margin-right: 10px;
+}

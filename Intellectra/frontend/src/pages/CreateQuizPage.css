@@ -1,0 +1,194 @@
+/* frontend/src/pages/CreateQuizPage.css */
+
+/*
+  Variáveis CSS globais (se você ainda não as tem no index.css)
+  É uma boa prática tê-las em um arquivo global como index.css ou App.css.
+  Se já as tiver, pode remover este bloco.
+*/
+:root {
+  --primary-orange: #ff9800;
+  --dark-blue-black: #2c3e50;
+  --light-gray-background: #f8f9fa;
+  --card-bg: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --text-color-dark: #333;
+  --text-color-light: #555;
+  --border-light: #e0e0e0;
+  --input-border: #ccc;
+  --button-hover-bg: #e0e0e0;
+}
+
+/* Container principal da página de criação */
+.create-quiz-page-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Permite que ocupe o espaço restante do layout principal */
+  background-color: var(--light-gray-background);
+  padding: 30px;
+}
+
+/* Título da página */
+.create-quiz-page-container h2 {
+  color: var(--dark-blue-black);
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Cartão que envolve o formulário (centralizado) */
+.create-quiz-card {
+  background-color: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px var(--shadow-medium);
+  padding: 40px;
+  max-width: 700px; /* Limita a largura para melhor legibilidade */
+  margin: 0 auto; /* Centraliza o cartão horizontalmente */
+  flex-grow: 1; /* Permite que o cartão preencha o espaço vertical */
+  display: flex; /* Para centralizar o conteúdo dentro dele, se necessário */
+  flex-direction: column;
+}
+
+/* Formulário em si */
+.create-quiz-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espaço entre os elementos do formulário */
+}
+
+.create-quiz-form label {
+  font-weight: 600;
+  color: var(--text-color-dark);
+  font-size: 1.1em;
+  margin-bottom: 5px; /* Espaço entre o label e o input */
+}
+
+.create-quiz-form input[type="text"],
+.create-quiz-form textarea,
+.create-quiz-form select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 1em;
+  color: var(--text-color-dark);
+  background-color: #fcfcfc;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.create-quiz-form input[type="text"]:focus,
+.create-quiz-form textarea:focus,
+.create-quiz-form select:focus {
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2); /* Sombra suave ao focar */
+  outline: none; /* Remove o contorno padrão do navegador */
+}
+
+.create-quiz-form textarea {
+  min-height: 100px; /* Altura mínima para textarea */
+  resize: vertical; /* Permite redimensionar verticalmente */
+}
+
+/* Estilo para o input de cor */
+.create-quiz-form input[type="color"] {
+  width: 60px; /* Tamanho menor para o seletor de cor */
+  height: 40px;
+  padding: 5px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: transparent; /* Permite que a cor selecionada seja visível */
+}
+
+/* Preview da cor selecionada */
+.color-preview {
+  width: 50px;
+  height: 25px;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  margin-top: 5px;
+  align-self: flex-start; /* Alinha com o label */
+}
+
+/* Botão de submissão */
+.create-quiz-submit-button {
+  background-color: var(--primary-orange);
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+  margin-top: 30px; /* Espaço acima do botão */
+  align-self: flex-end; /* Alinha o botão à direita */
+}
+
+.create-quiz-submit-button:hover {
+  background-color: #e68a00; /* Laranja um pouco mais escuro no hover */
+  transform: translateY(-2px); /* Efeito de elevação */
+}
+
+/* Agrupamento de label e input para melhor layout (se necessário) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilo para ícone de upload (se houver) */
+.upload-icon-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--input-border);
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.upload-icon-area:hover {
+  border-color: var(--primary-orange);
+  background-color: rgba(255, 152, 0, 0.05);
+}
+
+.upload-icon-area i {
+  font-size: 3em;
+  color: var(--text-color-light);
+  margin-bottom: 10px;
+}
+
+.upload-icon-area span {
+  color: var(--text-color-dark);
+  font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .create-quiz-page-container {
+    padding: 20px;
+  }
+
+  .create-quiz-card {
+    padding: 25px;
+  }
+
+  .create-quiz-page-container h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+
+  .create-quiz-form {
+    gap: 15px;
+  }
+
+  .create-quiz-submit-button {
+    align-self: stretch; /* Ocupa a largura total em telas pequenas */
+  }
+}

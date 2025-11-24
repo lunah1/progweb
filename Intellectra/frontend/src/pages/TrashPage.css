@@ -1,0 +1,88 @@
+/* frontend/src/pages/TrashPage.css */
+
+/* --- Estilos baseados em HomePage.css (inclua aqui os estilos de .home-page-wrapper, .main-area-layout, .dashboard-content e .quiz-cards-grid) --- */
+/* Certifique-se de que os estilos base de layout estão aqui ou em App.css */
+
+.dashboard-title {
+  /* Mantendo o estilo laranja para o título TRASH */
+  color: var(--dark-blue-black);
+  font-size: 1.8em;
+  font-weight: 700;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--primary-orange); 
+  display: inline-block; 
+  text-transform: uppercase; 
+  letter-spacing: 1px;
+}
+
+/* Container do card + botões de ação */
+.trash-quiz-wrapper {
+    display: flex;
+    flex-direction: column;
+    /* Ajuste de sombra ou borda se necessário */
+}
+
+/* Ações de Restauração/Exclusão */
+.trash-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-light);
+    background-color: #fff;
+    border-radius: 0 0 10px 10px; /* Arredondar só a parte de baixo */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+    margin-top: -15px; /* Sobrepõe a sombra do card um pouco */
+    z-index: 5;
+    padding: 15px;
+}
+
+.deleted-date {
+    font-size: 0.8em;
+    color: var(--text-color-light);
+    margin: 0;
+}
+
+.restore-button, .delete-button-perm {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.restore-button {
+    color: #3498db; /* Azul para restaurar */
+}
+.restore-button:hover {
+    background-color: #eaf6ff;
+}
+
+.delete-button-perm {
+    color: #e74c3c; /* Vermelho para exclusão permanente */
+}
+.delete-button-perm:hover {
+    background-color: #fce4e4;
+}
+
+.restore-button i, .delete-button-perm i {
+    margin-right: 5px;
+}
+
+/* Mensagem de Lixeira Vazia */
+.empty-trash-message {
+    text-align: center;
+    padding: 50px;
+    color: var(--text-color-light);
+    background-color: #fff;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+.empty-trash-message i {
+    font-size: 3em;
+    margin-bottom: 10px;
+}

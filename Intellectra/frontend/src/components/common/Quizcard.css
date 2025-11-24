@@ -1,0 +1,43 @@
+/* frontend/src/components/common/QuizCard.css */
+
+.quiz-card {
+  height: 180px; /* Altura fixa para o card */
+  border-radius: 15px; /* Cantos arredondados, conforme o mockup */
+  padding: 20px;
+  cursor: pointer;
+  color: #fff; /* Texto branco para contraste */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Título no topo, ícone na parte inferior (se houver) */
+}
+
+.quiz-card:hover {
+  transform: translateY(-5px); /* Efeito "flutuante" no hover */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.quiz-card-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Sombra para o texto para legibilidade */
+}
+
+/* Estilo para o ícone do card (seja mapa ou outro) */
+.quiz-card i {
+  font-size: 3.5em; /* Ícone grande */
+  text-align: right;
+  opacity: 0.8;
+  align-self: flex-end; /* Posiciona o ícone no canto inferior direito */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Opcional: Layout interno para alinhar título e ícone */
+.quiz-card-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}

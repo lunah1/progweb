@@ -1,0 +1,169 @@
+/* frontend/src/pages/ResultsPage.css */
+
+/* Define variáveis para as cores dos confetes */
+:root {
+  --confetti-color-1: #427DFF; /* Azul */
+  --confetti-color-2: #F05454; /* Vermelho */
+  --confetti-color-3: #3C975A; /* Verde */
+  --confetti-color-4: #FFB84C; /* Laranja */
+  --page-bg-dark: #222222; /* Fundo escuro */
+  --content-bg: #f8f8f8; /* Fundo do card */
+  --score-green: #2ecc71;
+  --score-red: #e74c3c;
+  --light-text: #999;
+}
+
+.results-page-container {
+  background-color: var(--page-bg-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--light-text);
+  padding: 20px 0;
+  position: relative; /* Para o confete */
+  overflow: hidden; /* Para o confete */
+}
+
+/* Efeito de Confete (Pontos Coloridos) */
+.results-page-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  /* Simula pontos coloridos com gradiente */
+  background-image: 
+    radial-gradient(var(--confetti-color-1) 5px, transparent 5px),
+    radial-gradient(var(--confetti-color-2) 5px, transparent 5px),
+    radial-gradient(var(--confetti-color-3) 5px, transparent 5px),
+    radial-gradient(var(--confetti-color-4) 5px, transparent 5px);
+  background-size: 100px 100px, 80px 80px, 120px 120px, 90px 90px;
+  background-position: 10px 10px, 30px 50px, 50px 80px, 80px 20px;
+  animation: confetti-float 15s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes confetti-float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-200px); } /* Faz os pontos flutuarem para cima */
+}
+
+
+/* Cabeçalho */
+.results-header {
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  margin-bottom: 20px;
+  z-index: 2; /* Acima do confete */
+}
+
+.results-logo-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-logo-icon {
+  height: 50px;
+  width: 50px;
+}
+.page-logo-text {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #ffffff; /* Logo branco no fundo escuro */
+  margin-left: 10px;
+}
+
+/* Card Principal de Conteúdo */
+.results-content-card {
+  background-color: var(--content-bg);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  width: 90%;
+  padding: 30px 40px;
+  text-align: center;
+  z-index: 2; /* Acima do confete */
+}
+
+/* Categoria (Geographics) */
+.results-category {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--light-text);
+  margin-bottom: 10px;
+}
+
+/* Título (CONGRATULATIONS!) */
+.results-title {
+  font-size: 2.5em;
+  font-weight: 800;
+  color: var(--dark-blue-black);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Caixa Verde (Pontuação) */
+.score-summary-green {
+  background-color: var(--score-green);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.score-summary-green i {
+  margin-left: 10px;
+  font-size: 1.2em;
+}
+
+/* Caixa Vermelha (Erros) */
+.wrong-answers-red {
+  background-color: var(--score-red);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+.wrong-answer-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.wrong-answer-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+.wrong-answer-item p {
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+/* Botão (NEXT QUIZ) */
+.next-quiz-button {
+  background-color: #f0f0f0;
+  color: var(--dark-blue-black);
+  padding: 12px 30px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.next-quiz-button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-1px);
+}
+.next-quiz-button i {
+  margin-left: 5px;
+}

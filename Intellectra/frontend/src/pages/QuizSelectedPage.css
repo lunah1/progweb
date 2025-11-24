@@ -1,0 +1,138 @@
+/* frontend/src/pages/QuizSelectedPage.css */
+
+/* Define cores para manter a consistência */
+:root {
+    --light-gray-background: #f8f9fa; /* Fundo geral */
+    --primary-orange: #ff9800; 
+    --card-red: #F05454; 
+    --button-start-bg: #333333; /* Fundo escuro para o botão START */
+    --button-start-text: #ffffff; /* Texto branco para o botão START */
+    --text-color-dark: #333;
+    --border-light: #e0e0e0;
+}
+
+/* 1. Estilo da Área Principal (Substitui o dashboard) */
+.quiz-selected-content-main {
+    flex-grow: 1; /* Ocupa todo o espaço restante */
+    padding: 30px; 
+    background-color: var(--light-gray-background);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o conteúdo (cards e botões) */
+    text-align: center;
+}
+
+/* 2. Container do botão de retorno */
+.return-button-container {
+    width: 100%;
+    text-align: left; /* Alinha o botão à esquerda */
+    margin-bottom: 20px;
+}
+
+/* Botão de retorno ao menu */
+.return-menu-button {
+    background: none;
+    border: 1px solid var(--border-light);
+    color: var(--text-color-dark);
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.2s, border-color 0.2s;
+    border-radius: 5px;
+}
+.return-menu-button:hover {
+    background-color: #f0f0f0;
+    border-color: var(--primary-orange);
+    color: var(--primary-orange);
+}
+.return-menu-button i {
+    margin-right: 5px;
+}
+
+/* 3. Card Centralizado (Coração da tela) */
+.quiz-selected-central-card {
+    background-color: #ffffff;
+    padding: 50px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Rótulo "YOU SELECTED" */
+.selection-label {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-color-light);
+    margin-bottom: 20px;
+}
+
+/* Wrapper do Card (para torná-lo maior) */
+.selected-quiz-card-wrapper {
+    /* Centraliza o card no meio da div */
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.selected-quiz-card-wrapper > div.quiz-card {
+    /* Sobrescreve o estilo padrão do QuizCard para ser maior e mais central */
+    width: 300px;
+    height: 200px;
+    font-size: 1.5em;
+    transition: none; 
+    cursor: default;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Sombra mais forte */
+}
+
+/* Descrição */
+.quiz-description {
+    margin-top: 30px;
+    font-size: 1em;
+    line-height: 1.5;
+    color: var(--text-color-dark);
+    font-style: italic;
+    padding: 0 10px;
+}
+
+.quiz-description strong {
+    font-weight: 600;
+    color: var(--primary-orange);
+}
+
+/* Botão START */
+.start-quiz-button {
+    background-color: var(--button-start-bg); /* Fundo escuro */
+    color: var(--button-start-text); /* Texto branco */
+    padding: 15px 50px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.5em;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.start-quiz-button:hover {
+    background-color: #555555;
+    transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+    .quiz-selected-content-main {
+        padding: 20px 10px;
+    }
+    .quiz-selected-central-card {
+        padding: 30px 15px;
+    }
+    .selected-quiz-card-wrapper > div.quiz-card {
+        width: 100%;
+    }
+}
